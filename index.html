@@ -10,7 +10,7 @@ html,body{height:100%;background:#111;overflow:hidden;font-family:system-ui,sans
 .slide{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .slide.active{display:block}
 /* Интерактивная зона поверх красного текста «Мистер Л. *клик*» на слайде 2 */
-.hotspot{display:none;position:absolute;left:56.5%;top:68%;width:29%;height:20%;z-index:5;cursor:pointer;border-radius:12px}
+.hotspot{display:none;position:absolute;left:56.5%;top:68%;width:29%;height:20%;z-index:5;cursor:pointer;border-radius:12px;-webkit-tap-highlight-color:transparent}
 .hotspot{outline:none}
 .hotspot:focus,.hotspot:focus-visible{outline:none}
 /* зона видна только когда активен именно слайд 2: управляется из JS классом */
@@ -55,8 +55,4 @@ addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});
 addEventListener('touchend',e=>{if(x===null)return;const dx=e.changedTouches[0].clientX-x;if(dx<-50)show(i+1);if(dx>50)show(i-1);x=null});
 addEventListener('click',e=>{if(e.target.closest('button,a'))return;if(e.clientX>innerWidth*.85)show(i+1);if(e.clientX<innerWidth*.15)show(i-1)});
 const h=parseInt(location.hash.slice(1));if(h>=1&&h<=s.length)show(h-1);else show(0);
-  /* Телефоны и устройства с сенсорным экраном: убираем стрелки */
-@media (max-width: 768px), (hover: none) and (pointer: coarse) {
-  .nav { display: none !important; }
-}
 </script></body></html>
