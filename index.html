@@ -55,4 +55,8 @@ addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});
 addEventListener('touchend',e=>{if(x===null)return;const dx=e.changedTouches[0].clientX-x;if(dx<-50)show(i+1);if(dx>50)show(i-1);x=null});
 addEventListener('click',e=>{if(e.target.closest('button,a'))return;if(e.clientX>innerWidth*.85)show(i+1);if(e.clientX<innerWidth*.15)show(i-1)});
 const h=parseInt(location.hash.slice(1));if(h>=1&&h<=s.length)show(h-1);else show(0);
+  /* Телефоны и устройства с сенсорным экраном: убираем стрелки */
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  .nav { display: none !important; }
+}
 </script></body></html>
